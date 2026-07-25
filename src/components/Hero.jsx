@@ -1,7 +1,11 @@
 function Hero() {
   return (
     <section className="min-h-screen flex flex-col items-center justify-center text-center px-6 bg-blue-950">
-      <div className="w-28 h-28 rounded-full bg-blue-800 mb-6"></div>
+      <img
+        src="/FOTO WARNA.jpg"
+        alt="Foto Ryan Maulana"
+        className="w-36 h-36 rounded-full object-cover object-top mb-6 border-4 border-white shadow-xl"
+        />
 
       <h1 className="text-4xl md:text-5xl font-bold text-white mb-3">
         Ryan Maulana
