@@ -1,39 +1,52 @@
 import { Mail, Phone } from 'lucide-react'
 import { FaLinkedin, FaGithub } from 'react-icons/fa'
-import FadeIn from './FadeIn'
+
+const links = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ryan-maulana-4a45b6420', icon: FaLinkedin },
+  { label: 'GitHub', href: 'https://github.com/ryanmlnaa', icon: FaGithub },
+  { label: '0812-5251-9535', href: 'tel:+6281252519535', icon: Phone },
+]
 
 function Contact() {
   return (
-    <section id="contact" className="py-20 px-6 text-center bg-blue-50">
-      <FadeIn>
-        <h2 className="text-3xl font-bold text-blue-950 mb-4">
-          Contact
+    <footer id="contact" className="bg-brand-deep text-white px-6 pt-20 pb-10">
+      <div className="max-w-5xl mx-auto">
+        <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight max-w-xl leading-tight">
+          Punya posisi atau project yang cocok? Hubungi saya.
         </h2>
-
-        <p className="text-slate-600 mb-8">
-          Terbuka untuk peluang kerja dan kolaborasi. Silakan hubungi saya lewat salah satu channel di bawah.
+        <p className="mt-4 text-white/75 max-w-md">
+          Saya terbuka untuk peluang kerja dan kolaborasi. Email biasanya paling cepat saya balas.
         </p>
 
-        <div className="flex justify-center gap-6">
-          <a href="mailto:mlnryan05@gmail.com" className="text-blue-900 hover:text-blue-700 transition">
-            <Mail size={24} />
-          </a>
-          <a href="https://linkedin.com/in/https://www.linkedin.com/in/ryan-maulana-4a45b6420 " target="_blank" rel="noreferrer" className="text-blue-900 hover:text-blue-700 transition">
-            <FaLinkedin size={24} />
-          </a>
-          <a href="https://github.com/ryanmlnaa" target="_blank" rel="noreferrer" className="text-blue-900 hover:text-blue-700 transition">
-            <FaGithub size={24} />
-          </a>
-          <a href="tel:+6281252519535" className="text-blue-900 hover:text-blue-700 transition">
-            <Phone size={24} />
-          </a>
-        </div>
+        <a
+          href="mailto:mlnryan05@gmail.com"
+          className="mt-8 inline-flex items-center gap-3 rounded-lg bg-sun px-6 py-3 font-semibold text-ink hover:bg-white transition-colors"
+        >
+          <Mail size={20} />
+          mlnryan05@gmail.com
+        </a>
 
-        <p className="text-xs text-slate-400 mt-16">
-          © 2026 Ryan Maulana. All rights reserved.
+        <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+          {links.map(({ label, href, icon: Icon }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-white/85 hover:text-sun transition-colors"
+              >
+                <Icon size={18} aria-hidden="true" />
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-16 pt-6 border-t border-white/15 text-sm text-white/60">
+          © 2026 Ryan Maulana
         </p>
-      </FadeIn>
-    </section>
+      </div>
+    </footer>
   )
 }
 

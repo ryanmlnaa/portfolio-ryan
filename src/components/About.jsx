@@ -1,27 +1,21 @@
-import FadeIn from './FadeIn'
-
 function About() {
   return (
-    <section id="about" className="py-20 px-6 bg-blue-50">
-      <FadeIn>
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-blue-950 mb-2">
-            Tentang Saya
-          </h2>
-          <div className="w-12 h-1 bg-blue-900 mx-auto mb-8 rounded-full"></div>
+    <section id="about" className="px-6 py-20 border-t border-line">
+      <div className="max-w-5xl mx-auto grid md:grid-cols-[1fr_2fr] gap-10">
+        <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">Tentang saya</h2>
 
-          <p className="text-slate-600 leading-relaxed mb-4">
-            Saya adalah lulusan baru Teknologi Informasi dari Politeknik Negeri Jember. Selama masa kuliah,
-            saya fokus mendalami pengembangan web dari sisi Frontend & backend menggunakan PHP dan Laravel, dipadukan
-            dengan MySQL sebagai database, serta Tailwind CSS untuk membangun tampilan yang rapi dan responsif.
+        <div className="space-y-4 text-lg text-muted leading-relaxed max-w-2xl">
+          <p>
+            Saya lulusan D3 Manajemen Informatika Politeknik Negeri Jember. Selama kuliah, saya mendalami
+            pengembangan web dari sisi frontend dan backend: PHP dan Laravel, MySQL sebagai database, dan
+            Tailwind CSS untuk tampilan yang rapi dan responsif.
           </p>
-
-          <p className="text-slate-600 leading-relaxed">
-            Saat ini saya sedang mencari kesempatan untuk berkembang sebagai Fullstack Developer di
-            lingkungan kerja yang mendukung pembelajaran dan kolaborasi tim.
+          <p>
+            Sekarang saya mencari kesempatan berkembang sebagai Fullstack Developer di lingkungan kerja yang
+            mendukung pembelajaran dan kolaborasi tim.
           </p>
         </div>
-      </FadeIn>
+      </div>
     </section>
   )
 }

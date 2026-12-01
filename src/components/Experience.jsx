@@ -1,41 +1,40 @@
-import FadeIn from './FadeIn'
+const items = [
+  {
+    period: 'Agustus - Desember 2025',
+    title: 'Magang Semester 5',
+    place: 'PLN Icon Plus Bali & Nusa Tenggara',
+    note: 'Mengembangkan sistem informasi monitoring pelaporan aktivitas kerja karyawan.',
+  },
+  {
+    period: 'Agustus - Desember 2024',
+    title: 'Magang Semester 3 MBKM',
+    place: 'Kampus TEFA Politeknik Negeri Jember',
+  },
+  {
+    period: '2023 - 2026',
+    title: 'D3 Manajemen Informatika',
+    place: 'Politeknik Negeri Jember',
+  },
+]
 
 function Experience() {
-  const items = [
-    {
-      title: "D3 Manajemen Informatika",
-      place: "Politeknik Negeri Jember — 2023 - 2026",
-    },
-    {
-      title: "Magang Semester 3 MBKM",
-      place: "Kampus TEFA Politeknik Negeri Jember — Agustus 2024 - Desember 2024",
-    },
-    {
-      title: "Magang Semester 5 PLN Icon Plus Bali & Nusa Tenggara",
-      place: "PLN Icon Plus Bali & Nusa Tenggara — Agustus 2025 - Desember 2025",
-    },
-  ]
-
   return (
-    <section id="experience" className="py-20 px-6 bg-blue-950">
-      <FadeIn>
-        <h2 className="text-3xl font-bold text-white text-center mb-2">
-          Education & Experience
-        </h2>
-        <div className="w-12 h-1 bg-blue-400 mx-auto mb-10 rounded-full"></div>
+    <section id="experience" className="px-6 py-20 border-t border-line">
+      <div className="max-w-5xl mx-auto">
+        <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-12">Pendidikan & pengalaman</h2>
 
-        <div className="max-w-xl mx-auto space-y-4">
+        <ol className="relative ml-2 max-w-2xl border-l-2 border-line space-y-10">
           {items.map((item) => (
-            <div key={item.title} className="flex gap-4 bg-blue-900 p-4 rounded-lg">
-              <div className="w-2 h-2 rounded-full bg-blue-300 mt-2 shrink-0"></div>
-              <div>
-                <h3 className="font-semibold text-white">{item.title}</h3>
-                <p className="text-sm text-blue-300">{item.place}</p>
-              </div>
-            </div>
+            <li key={item.title} className="relative pl-8">
+              <span className="absolute -left-[9px] top-1 h-4 w-4 rounded-full bg-brand ring-4 ring-paper"></span>
+              <p className="text-sm font-semibold text-brand">{item.period}</p>
+              <h3 className="font-display text-xl font-bold mt-1">{item.title}</h3>
+              <p className="text-muted">{item.place}</p>
+              {item.note && <p className="mt-2 text-sm text-muted leading-relaxed">{item.note}</p>}
+            </li>
           ))}
-        </div>
-      </FadeIn>
+        </ol>
+      </div>
     </section>
   )
 }

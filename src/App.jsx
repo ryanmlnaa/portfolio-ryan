@@ -8,15 +8,17 @@ import Contact from './components/Contact'
 
 function App() {
   return (
-    <div>
+    <>
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Experience />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+      </main>
       <Contact />
-    </div>
+    </>
   )
 }
 

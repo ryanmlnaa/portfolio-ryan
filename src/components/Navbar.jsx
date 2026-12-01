@@ -1,47 +1,54 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
+const links = [
+  { label: 'Tentang', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Pengalaman', href: '#experience' },
+  { label: 'Kontak', href: '#contact' },
+]
+
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
 
-  const links = [
-    { label: "Tentang", href: "#about" },
-    { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#projects" },
-    { label: "Experience", href: "#experience" },
-    { label: "Contact", href: "#contact" },
-  ]
-
   return (
-    <nav className="fixed top-0 left-0 w-full bg-blue-950/95 backdrop-blur z-50 px-6 py-4">
-      <div className="max-w-5xl mx-auto flex items-center justify-between">
-        <a href="#" className="text-white font-bold text-lg">
-          Ryan Maulana
-        </a>
+    <header className="fixed top-0 left-0 w-full z-50 bg-paper/90 backdrop-blur border-b border-line">
+      <nav className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Navigasi utama">
+        <a href="#" className="font-display font-bold text-lg">Ryan Maulana</a>
 
-        <div className="hidden md:flex gap-8">
+        <ul className="hidden md:flex gap-8">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className="text-blue-200 hover:text-white transition text-sm font-medium">
-              {link.label}
-            </a>
+            <li key={link.href}>
+              <a href={link.href} className="text-sm font-medium text-muted hover:text-brand transition-colors">
+                {link.label}
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <button onClick={() => setIsOpen(!isOpen)} className="md:hidden text-white">
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden p-2 -mr-2"
+          aria-label={isOpen ? 'Tutup menu' : 'Buka menu'}
+          aria-expanded={isOpen}
+        >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
-      </div>
+      </nav>
 
       {isOpen && (
-        <div className="md:hidden flex flex-col gap-4 mt-4 pb-2">
+        <ul className="md:hidden px-6 pb-4 flex flex-col gap-1 border-t border-line">
           {links.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setIsOpen(false)} className="text-blue-200 hover:text-white transition text-sm font-medium">
-              {link.label}
-            </a>
+            <li key={link.href}>
+              <a href={link.href} onClick={() => setIsOpen(false)} className="block py-3 text-muted font-medium">
+                {link.label}
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
-    </nav>
+    </header>
   )
 }
 
